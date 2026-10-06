@@ -9,10 +9,12 @@
 1. 登录你有仓库权限的 GitHub 账号，安装 Git、Python 3.11+、终端与编辑器。
 2. 在选好的父目录执行：
 
-    git clone https://github.com/Le1son/workspace-workflow.git Workspace
-    cd Workspace
-    python Projects/Project-007-可迁移Workspace工作流/src/workspace.py init
-    python Projects/Project-007-可迁移Workspace工作流/src/workspace.py check
+```shell
+git clone https://github.com/Le1son/workspace-workflow.git Workspace
+cd Workspace
+python Projects/Project-007-可迁移Workspace工作流/src/workspace.py init
+python Projects/Project-007-可迁移Workspace工作流/src/workspace.py check
+```
 
 Windows 的 python 若只是商店别名，换成安装好的解释器；macOS/Linux 通常使用 python3。克隆私有仓库需要 GitHub 权限，换 Codex 账号不会自动迁移 GitHub 权限。没有 Git 时也可从登录后的仓库下载 ZIP，解压后在同一目录执行脚本。
 
