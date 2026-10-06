@@ -1,0 +1,9 @@
+{
+  // 保护旧项目的最小修改范围；项目/语言设置仍需核对。
+  "editor.formatOnSave": false,
+  "editor.tabSize": 2,
+  "files.encoding": "utf8",
+  "[vue]": {"editor.defaultFormatter": "esbenp.prettier-vscode"},
+  "[javascript]": {"editor.defaultFormatter": "esbenp.prettier-vscode"},
+  "[typescript]": {"editor.defaultFormatter": "esbenp.prettier-vscode"}
+}

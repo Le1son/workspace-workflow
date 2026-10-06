@@ -1,0 +1,27 @@
+# 新业务项目默认不上传，只维护通用工作流。
+/Projects/*
+!/Projects/Project-007-可迁移Workspace工作流/
+/Projects/Project-007-可迁移Workspace工作流/assets/workspace.local.json
+/Projects/Project-007-可迁移Workspace工作流/outputs/*
+!/Projects/Project-007-可迁移Workspace工作流/outputs/.gitkeep
+/Projects/Project-007-可迁移Workspace工作流/work/*
+!/Projects/Project-007-可迁移Workspace工作流/work/.gitkeep
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
+!**/.env.example
+**/.npmrc
+**/auth.json
+**/credentials*
+**/id_rsa*
+**/id_ed25519*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.zip
+**/*.log
+.DS_Store
+Thumbs.db

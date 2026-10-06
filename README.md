@@ -1,2 +1,36 @@
-# workspace-workflow
-可迁移的个人 Workspace：工作规范、项目模板、Codex 接手、新机开荒与持续复利。
+# 可迁移 Workspace
+
+一套从现有工作台提炼的个人工作流：新机开荒 → 读取规则 → 创建或接手项目 → 小步执行 → 分层验收 → 写交接 → 累积经验。适用于 Windows、macOS、Linux；脚本使用 Python 3.11+ 标准库。实际验证平台见[验证说明](Projects/Project-007-可迁移Workspace工作流/docs/验证说明.md)。
+
+这就是新机上的 Workspace 根目录，可以克隆到任意可写位置，不依赖旧用户名、桌面目录、Google/Codex账号或旧聊天。
+
+## 新机开始
+
+1. 登录你有仓库权限的 GitHub 账号，安装 Git、Python 3.11+、终端与编辑器。
+2. 在选好的父目录执行：
+
+    git clone https://github.com/Le1son/workspace-workflow.git Workspace
+    cd Workspace
+    python Projects/Project-007-可迁移Workspace工作流/src/workspace.py init
+    python Projects/Project-007-可迁移Workspace工作流/src/workspace.py check
+
+Windows 的 python 若只是商店别名，换成安装好的解释器；macOS/Linux 通常使用 python3。克隆私有仓库需要 GitHub 权限，换 Codex 账号不会自动迁移 GitHub 权限。没有 Git 时也可从登录后的仓库下载 ZIP，解压后在同一目录执行脚本。
+
+3. 在 Codex 中打开这个 Workspace，发送[新会话开场消息](Projects/Project-007-可迁移Workspace工作流/assets/新会话开场消息.txt)。根目录 AGENTS 只保存简短入口，按任务读取文档。
+4. 新项目按[启动 SOP](02-新项目创建SOP.md)创建；旧项目按[恢复与接手](Projects/Project-007-可迁移Workspace工作流/docs/恢复旧工作.md)填写本地映射并核对 Git/HANDOFF。
+5. 按[新机开荒](Projects/Project-007-可迁移Workspace工作流/docs/新机开荒.md)和[前端配置实操](Projects/Project-007-可迁移Workspace工作流/docs/前端配置实操.md)启动一个优先项目。
+
+## 每次工作
+
+[全局入口](00-全局工作台.md) · [踩坑日志](01-全局复利与踩坑日志.md) · [代码习惯](03-代码习惯.md) · [前端规范](04-前端开发规范.md)
+
+[日常工作流](Projects/Project-007-可迁移Workspace工作流/docs/日常工作流.md) · [协作偏好](Projects/Project-007-可迁移Workspace工作流/docs/协作偏好.md) · [版本与备份](Projects/Project-007-可迁移Workspace工作流/docs/版本与备份.md) · [命令说明](Projects/Project-007-可迁移Workspace工作流/docs/工具使用.md)
+
+## 目录
+
+- 根目录：五份全局规范、README、AGENTS 和 Git 元数据配置。
+- Projects/Project-007-可迁移Workspace工作流：工作台维护、模板、指南与可迁移工具。
+- 新业务项目：按 Project-NNN 创建，默认留在本机，不自动上传；业务代码使用各自仓库。
+- workspace.local.json、生成报告、工作目录和私有资料默认不进入版本库。
+
+本库保存做事方法与可复用知识。旧会话、原始附件、旧项目源码、登录凭据不在这次上传范围；恢复原工作仍需独立源码备份和账号权限，见[迁移范围](Projects/Project-007-可迁移Workspace工作流/docs/迁移范围.md)。
