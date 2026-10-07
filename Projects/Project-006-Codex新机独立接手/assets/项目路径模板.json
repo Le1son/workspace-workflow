@@ -1,0 +1,77 @@
+[
+  {
+    "id": "merchant",
+    "name": "merchant-uniapp",
+    "path": ""
+  },
+  {
+    "id": "market",
+    "name": "market-uniapp",
+    "path": ""
+  },
+  {
+    "id": "driver-worktree",
+    "name": "driver旧工作树",
+    "path": ""
+  },
+  {
+    "id": "driver",
+    "name": "driver-uniapp",
+    "path": ""
+  },
+  {
+    "id": "pc-merchant",
+    "name": "desktop-pc商家目录",
+    "path": ""
+  },
+  {
+    "id": "pc-factory",
+    "name": "desktop-pc工厂目录",
+    "path": ""
+  },
+  {
+    "id": "factory-saas",
+    "name": "factory-saas-vue",
+    "path": ""
+  },
+  {
+    "id": "shuanglang",
+    "name": "双廊大屏",
+    "path": ""
+  },
+  {
+    "id": "dalizhou",
+    "name": "大理州平台",
+    "path": ""
+  },
+  {
+    "id": "portfolio",
+    "name": "个人主页",
+    "path": ""
+  },
+  {
+    "id": "todo",
+    "name": "计划清单",
+    "path": ""
+  },
+  {
+    "id": "peiwan",
+    "name": "陪玩MVP",
+    "path": ""
+  },
+  {
+    "id": "music",
+    "name": "TME Studio",
+    "path": ""
+  },
+  {
+    "id": "tourism-h5",
+    "name": "游客数据看板",
+    "path": ""
+  },
+  {
+    "id": "theme",
+    "name": "Codex主题",
+    "path": ""
+  }
+]

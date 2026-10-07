@@ -1,0 +1,163 @@
+{
+  "date": "2026-10-07",
+  "来源": [
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/01-用户画像与协作约定.md",
+      "sha256": "369ffe4034d681edccd36f73e4402cb0737ffc9068b7672178aed680ddcb9469",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/03-踩坑复用指南.md",
+      "sha256": "224da04f6c6ef3781508fa7e1fe61c5d11b4e6024c2bde98d05178b36a1d1306",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/06-私人决策上下文.md",
+      "sha256": "7f6128d6f9cf6c847ac02e59a6e14305cff29a6780e262ebefec6302e54e195c",
+      "处理": "仅迁移决策方法；原始私人财务、住房、贷款、关系输入未上传"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/08-交接更新模板.md",
+      "sha256": "2f4380e726449fa44cf8e267a7fb132526de49c704a8c4406b69d5dcdd4705a7",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/09-旧会话主题地图.md",
+      "sha256": "e9b930e169b9ea09ca31c4d564284ad1fe8d36cf793a2a230cdf9888c4eb3313",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/projects/PC端与工厂SaaS.md",
+      "sha256": "78d20e9c4d22c129073517634d4b426b3e8afb7f946f3b63d6e8373bdb7fc463",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/projects/其他项目与个人工具.md",
+      "sha256": "c1eb49944ed72e1f6b9e5b0087a92a1ff25f7fb1fc555e036cedfc593977d0b3",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/projects/司机端-依赖与工作树.md",
+      "sha256": "53372cf17a8d1348805e3d3af255cafe0d5740334f41cefaba1014b37d74d745",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/projects/商家端-住影.md",
+      "sha256": "2781b137a54c1d795fc59e11c07516a97227980beb1f787f36f1331c2457f50c",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/projects/市场端-售后.md",
+      "sha256": "8127180621ed50c8e4b68c126e0bdf73effea1efb9ecd9770e384f044b01a422",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-005-Codex账号迁移交接/docs/projects/文旅数据平台与H5.md",
+      "sha256": "521653bb7ca807cb50d7f7a867b8533d8233fcefaa7330e9b86f8c12eccd3100",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/01-没有原始资料时的恢复方案.md",
+      "sha256": "678f33ab722aac9a2c3a5f9ff2a5e60bffc394c9f824218973959099ebd3bc6d",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/06-新机开荒完整方案.md",
+      "sha256": "78a9b2ca28c6ff99875961fa78c069f599efb2c3fc8ddb56a15061888589f8d9",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/07-软件与扩展安装清单.md",
+      "sha256": "0ef4f75276915bb3901dc6bff22a83241272921affaa18089daa4c5a580c3710",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/08-项目环境与首次启动.md",
+      "sha256": "7863b4ea8f068669cda07998437c320306026d899a421294b6dc108a19ae9651",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/09-前端环境配置逐步操作.md",
+      "sha256": "90db0be59162811e823b9fb9f3c759014a32fdb28abb6b219100bf8cd271885d",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/协作约定.md",
+      "sha256": "c15de0e960553d7be99c2b4ac2b835110cefdbdde462c886deb14e81ec4e726a",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/踩坑指南.md",
+      "sha256": "5fd487413eafdaadaf6b873e46b1ac7f7e58dc29fc98ac7c5c133313439aa7a6",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/模板-任务收尾.md",
+      "sha256": "f105199483557ad07e9d50e84fc5df12ee3510500d577b81255edeac14d76e4c",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/模板-重建交接.md",
+      "sha256": "8ea24ca2c94e79238f1c317b67c8a5457b8a73a7b2e514eb932a7ffaaccdfd2e",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/projects/PC端与工厂SaaS.md",
+      "sha256": "7225e536322071763b0586767128dc32097a42ad422757217aeab9949b4741b5",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/projects/其他项目与个人工具.md",
+      "sha256": "89d89f6613ea07e7cdfedf34c7af425b279bc984c6509c163eb2370c27c929e8",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/projects/司机端-依赖与工作树.md",
+      "sha256": "a7a0a814c2fe3bab4ccb5a38b8ac587d52b4e28c6e023797a694749031b5c739",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/projects/商家端-住影.md",
+      "sha256": "9f71fe134d155275cb5a71a415ae6e4273c2d934911379de6817f241cfb8658e",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/projects/市场端-售后.md",
+      "sha256": "88e01af16f82ba9a9862cbf6ff4a041419558e8c7c1b07e8f879f5b1e0c0e76c",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/docs/projects/文旅数据平台与H5.md",
+      "sha256": "e38da450428ade8be9476ed1b9ca57badb8081314607ec23e5978a1846b746ea",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/assets/项目路径模板.json",
+      "sha256": "5f7a782d4b6dcf3df16e7aabf8434115dd79d3a16931138861153cfb59561395",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/assets/新机模板/VSCode-settings建议.jsonc",
+      "sha256": "c78cfea00b13794cc9edf03697384773305859e819f79acba896b4c32dbd05dc",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/assets/新机模板/PowerShell-profile片段.ps1",
+      "sha256": "18d5391152418d91b2927c5c46f9c7f8e8a612adde566163f5debdbb6e289852",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/assets/新机模板/文档工具参考版本.txt",
+      "sha256": "766ccf162df4263c52e4f414f6e6b052ece52b80023eb08fc66832d209a4f97f",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    },
+    {
+      "source": "Projects/Project-006-Codex新机独立接手/outputs/新机开荒检查清单.md",
+      "sha256": "9d526abe3b2e5257d95ff97edb0275d6b7f7797b30178a19a2d1d272f9b991ff",
+      "处理": "保留知识正文，调整旧路径/原文依赖并标历史日期"
+    }
+  ],
+  "原始档案已上传": false,
+  "原档案未改动": true,
+  "具体私人记录已上传": false
+}

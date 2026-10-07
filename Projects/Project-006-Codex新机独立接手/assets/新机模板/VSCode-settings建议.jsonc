@@ -1,0 +1,16 @@
+{
+  // 新机建议：保护旧仓库的最小修改边界，格式化按任务手动执行。
+  "editor.formatOnSave": false,
+  "editor.tabSize": 2,
+  "files.encoding": "utf8",
+  // 每个项目的.editorconfig和Prettier配置优先，不在这里写死换行符与业务样式。
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}

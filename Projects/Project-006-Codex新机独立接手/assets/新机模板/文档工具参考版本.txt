@@ -1,0 +1,12 @@
+2026-10-06本机Codex内置Python3.12.14的元数据读取结果：
+pip 26.2.1
+Pillow 12.3.0
+openpyxl 3.1.5
+python-docx 1.2.0
+python-pptx 1.0.2
+pypdf 6.10.0
+reportlab 4.4.9
+
+这不是必须全装的requirements，也不证明新Python版本兼容。
+交接脚本只需要Python标准库。文档/图片任务需要时，在对应项目创建venv，先确认所需库及Python兼容，再编写该项目requirements。
+本次未检出PyMuPDF/matplotlib/playwright的同名Python分发包，不据此否定Codex通过其他运行时或工具提供相关能力。
