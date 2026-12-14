@@ -97,5 +97,8 @@
   "Projects/Project-007-可迁移Workspace工作流/src/test_workspace.py",
   "Projects/Project-007-可迁移Workspace工作流/src/workspace.py",
   "Projects/Project-007-可迁移Workspace工作流/work/.gitkeep",
-  "README.md"
+  "README.md",
+  "Projects/Project-007-可迁移Workspace工作流/docs/Git迁移检查.md",
+  "Projects/Project-007-可迁移Workspace工作流/src/git_check.py",
+  "Projects/Project-007-可迁移Workspace工作流/src/test_git_check.py"
 ]

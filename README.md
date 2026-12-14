@@ -4,6 +4,14 @@
 
 这就是新机上的 Workspace 根目录，可以克隆到任意可写位置，不依赖旧用户名、桌面目录、Google/Codex账号或旧聊天。
 
+## 提交前检查 Git 仓库
+
+用 [Git 迁移检查工具](Projects/Project-007-可迁移Workspace工作流/docs/Git迁移检查.md) 查找大小写冲突、Windows 保留名和漏提交的文档图片。可单独复制 [git_check.py](Projects/Project-007-可迁移Workspace工作流/src/git_check.py) 到其他仓库使用，只需要 Python 3.11+ 和 Git。
+
+```shell
+python Projects/Project-007-可迁移Workspace工作流/src/git_check.py all --staged
+```
+
 ## 新机开始
 
 1. 登录你有仓库权限的 GitHub 账号，安装 Git、Python 3.11+、终端与编辑器。
