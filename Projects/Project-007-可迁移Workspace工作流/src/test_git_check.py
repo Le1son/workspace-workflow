@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Le1son
 """使用合成路径和隔离的临时 Git 仓库，不修改用户仓库或全局配置。"""
 import json
 import os
@@ -127,6 +129,48 @@ class SnapshotTests(unittest.TestCase):
         self.git("add", "README.md")
         self.assertTrue(self.check("links", "--staged", status=2))
         self.assertEqual(self.check("paths", "--staged")["issues"], [])
+
+    def test_deleted_target_breaks_unchanged_document(self):
+        # 仅删除目标文件。若只扫描 diff 中的文档，这条回归就会被漏掉。
+        self.git("rm", "docs/说明.md")
+        report = self.check("links", "--baseline", "HEAD", "--staged", status=1)
+        self.assertEqual(report["ignored"], 0)
+        self.assertEqual([i["target"] for i in report["issues"]], ["/docs/说明.md", "docs/"])
+
+    def test_baseline_counts_duplicates_and_ignores_line_moves(self):
+        self.readme.write_text("[旧](absent)", encoding="utf-8")
+        self.git("add", "README.md")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "历史问题")
+        self.readme.write_text("开头\n[旧](absent)\n[重复](absent)", encoding="utf-8")
+        self.git("add", "README.md")
+        report = self.check("--baseline", "HEAD", "--staged", status=1)
+        self.assertEqual(report["ignored"], 1)
+        self.assertEqual([i["line"] for i in report["issues"]], [3])
+        self.assertEqual(self.check("--baseline", "HEAD")["issues"], [])
+
+    def test_changed_target_is_new(self):
+        self.readme.write_text("[旧](a.png)", encoding="utf-8")
+        self.git("add", "README.md")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "旧图片")
+        self.readme.write_text("[新](b.png)", encoding="utf-8")
+        self.git("add", "README.md")
+        result = self.check("--baseline", "HEAD", "--staged", status=1)
+        self.assertEqual(result["issues"][0]["target"], "b.png")
+        self.assertEqual(result["ignored"], 0)
+
+    def test_missing_baseline_fails_closed(self):
+        self.assertTrue(self.check("--baseline", "no-such-ref", status=2))
+
+    def test_github_annotation(self):
+        # 逗号和百分号不能成为工作流参数分隔符，也不能生成第二条命令。
+        (self.repo / "a,b%0A.md").write_text("标题\n[缺](demo%0A.png)", encoding="utf-8")
+        self.git("add", ".")
+        result = subprocess.run([sys.executable, "-B", str(TOOL), "--repo", str(self.repo),
+                                 "--github", "--staged"], capture_output=True, encoding="utf-8",
+                                env=self.env, timeout=20)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("::error file=a%2Cb%250A.md,line=2::目标未收录", result.stdout)
+        self.assertEqual(len(result.stdout.splitlines()), 2)
 
     def test_batch_boundary(self):
         for i in range(33):

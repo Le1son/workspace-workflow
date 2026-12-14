@@ -6,11 +6,13 @@
 
 ## 提交前检查 Git 仓库
 
-用 [Git 迁移检查工具](Projects/Project-007-可迁移Workspace工作流/docs/Git迁移检查.md) 查找大小写冲突、Windows 保留名和漏提交的文档图片。可单独复制 [git_check.py](Projects/Project-007-可迁移Workspace工作流/src/git_check.py) 到其他仓库使用，只需要 Python 3.11+ 和 Git。
+只改了一张图片的名字，也可能让几个月前写的 README 失效。[Git 迁移检查工具](Projects/Project-007-可迁移Workspace工作流/docs/Git迁移检查.md) 会在两个完整的 Git 快照中查找文件名冲突和失效链接。用 `--baseline HEAD` 可只看这次暂存引入的问题。
 
 ```shell
-python Projects/Project-007-可迁移Workspace工作流/src/git_check.py all --staged
+python Projects/Project-007-可迁移Workspace工作流/src/git_check.py all --staged --baseline HEAD
 ```
+
+已有提交的仓库可直接使用上面的命令。首次提交去掉 `--baseline HEAD`。可单独复制 [git_check.py](Projects/Project-007-可迁移Workspace工作流/src/git_check.py) 和 [MIT 许可](Projects/Project-007-可迁移Workspace工作流/docs/LICENSE.git-check.txt) 使用，依赖 Python 3.11+ 与 Git。许可只覆盖该脚本、配套测试和使用说明。
 
 ## 新机开始
 

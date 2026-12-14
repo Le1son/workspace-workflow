@@ -1,5 +1,7 @@
 # Git 迁移检查
 
+本说明、[检查脚本](../src/git_check.py) 和 [配套测试](../src/test_git_check.py) 采用 [MIT 许可](LICENSE.git-check.txt)。分发时请随附版权和许可声明。此许可不适用于仓库其他文件。
+
 换到另一台电脑前，可以先检查别人克隆后真正会拿到的文件。只需要 Python 3.11+ 和 Git。将 [git_check.py](../src/git_check.py) 单独复制到常用工具目录即可检查其他仓库。无需安装依赖或登录 GitHub。
 
 ## 三种用法
@@ -37,6 +39,47 @@ README.md:8  目标未收录  'assets/demo.png'
 | `long-name` | 缩短单段名称。检查采用 255 个 UTF-8 字节或 255 个 UTF-16 代码单元的保守阈值。 |
 | `case` | 使用报告中 `expected` 给出的仓库根相对路径核对大小写，按文档位置调整相对路径。 |
 | `missing`、`outside` | 核对目标是否已加入快照，是否意外指向了仓库之外。 |
+
+## 在老项目中只报告新增问题
+
+仓库里已有失效链接时，每次提交都要求清零会妨碍无关改动。用 `--baseline` 指定一个本地可读取的历史版本，即可只检查本次引入的问题。
+
+```shell
+# 提交前，将暂存区对比当前提交
+python Projects/Project-007-可迁移Workspace工作流/src/git_check.py links --staged --baseline HEAD
+
+# 评审时，从当前提交中筛出相对本地 main 分支新增的问题
+python Projects/Project-007-可迁移Workspace工作流/src/git_check.py all --ref HEAD --baseline main --json
+```
+
+举例，主分支已有一条坏链接，这次只把图片改名，引用它的文档没有改动。两份快照都会完整检查。报告会过滤原有的坏链接，指出需要同步更新的图片引用。
+
+```text
+README.md:8  目标未收录  'assets/demo.png'
+快照共 4 个文件，新增 1 个问题，忽略 1 个已有问题。
+```
+
+- 按问题类型、源路径、目标和相关路径匹配，忽略行号变化。同一引用按出现次数抵扣，多出的引用会保留。若文档改名，其中的问题会视为新增。
+- JSON 模式额外返回 `baseline` 和 `ignored`。只有旧问题时退出码为 0。基准版本不存在或不可读时退出码为 2，请先确认本地有该提交。
+- `--github` 会把问题输出为 GitHub Actions 文件标注，有行号时定位到源文档。不能与 `--json` 同用。浅克隆时请确保包含目标分支的基准提交。
+
+## 可选的提交前检查
+
+如果项目已经使用 pre-commit，可将脚本复制到 `tools/git_check.py` 并保留许可声明，将下列本地钩子合入项目配置。首次提交前先去掉 `--baseline HEAD`。此示例需要环境中已有 Python 和 Git。
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: git-snapshot-check
+        name: 检查暂存区新增的路径与链接问题
+        entry: python tools/git_check.py all --staged --baseline HEAD
+        language: system
+        pass_filenames: false
+        always_run: true
+```
+
+即使只删除了一个附件也要执行检查，因此不按变更文件列表过滤。已有其他钩子时保留它们。
 
 ## 检查范围
 

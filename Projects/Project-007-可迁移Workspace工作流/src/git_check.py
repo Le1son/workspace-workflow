@@ -1,5 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Le1son
 """检查 Git 快照中的跨平台路径冲突和 Markdown 本地链接。"""
 import argparse
+from collections import Counter
 import json
 import os
 import posixpath
@@ -139,6 +142,23 @@ def link_issues(repo, files):
                     yield dict(issue, code="missing")
 
 
+def scan(repo, files, check):
+    if check != "links":
+        yield from path_issues(files)
+    if check != "paths":
+        yield from link_issues(repo, files)
+
+
+def issue_key(issue):
+    # 行号变化不代表新增问题。同一文件中的重复链接按出现次数抵扣。
+    return tuple(sorted((k, v) for k, v in issue.items() if k != "line"))
+
+
+def escape_command(value):
+    # 工作流命令按行解析，先转义百分号，防止文件名里的转义序列被二次解释。
+    return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
 LABEL = {
     "collision": "大小写或 Unicode 冲突", "reserved": "Windows 保留名",
     "invalid-name": "Windows 不支持的字符或结尾", "long-name": "单段文件名过长",
@@ -154,27 +174,51 @@ if __name__ == "__main__":
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--ref", default="HEAD", help="提交、分支或标签，默认 HEAD")
     source.add_argument("--staged", action="store_true", help="检查暂存区完整快照")
-    parser.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    parser.add_argument("--baseline", metavar="REF", help="只报告相对指定 Git 版本新增的问题")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--github", action="store_true", help="为 GitHub Actions 生成文件和行号标注")
+    output.add_argument("--json", action="store_true", help="输出 JSON 报告")
     args = parser.parse_args()
     try:
         files = snapshot(args.repo, args.staged, args.ref)
+        previous = Counter()
+        if args.baseline is not None:
+            # 对比完整快照，才能发现删除图片导致未改动的 README 失效。
+            base = snapshot(args.repo, False, args.baseline)
+            previous.update(issue_key(i) for i in scan(args.repo, base, args.check))
         issues = []
-        if args.check != "links":
-            issues.extend(path_issues(files))
-        if args.check != "paths":
-            issues.extend(link_issues(args.repo, files))
+        ignored = 0
+        for issue in scan(args.repo, files, args.check):
+            key = issue_key(issue)
+            if previous[key]:
+                previous[key] -= 1
+                ignored += 1
+            else:
+                issues.append(issue)
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
         print(f"检查失败，请核对 Git、版本引用和 UTF-8 编码。{exc}", file=sys.stderr)
         sys.exit(2)
 
     if args.json:
-        print(json.dumps({"files": len(files), "issues": issues}))
+        report = {"files": len(files), "issues": issues}
+        if args.baseline is not None:
+            report.update(baseline=args.baseline, ignored=ignored)
+        print(json.dumps(report))
     else:
         for issue in issues:
             location = ascii(issue["path"]) if not issue["path"].isprintable() else issue["path"]
             if "line" in issue:
                 location += f":{issue['line']}"
             detail = " → ".join(repr(issue[k]) for k in ("target", "expected", "other") if k in issue)
-            print(f"{location}  {LABEL[issue['code']]}  {detail}".rstrip())
-        print(f"快照共 {len(files)} 个文件，发现 {len(issues)} 个问题。")
+            message = f"{LABEL[issue['code']]}  {detail}".rstrip()
+            if args.github:
+                path = escape_command(issue["path"]).replace(":", "%3A").replace(",", "%2C")
+                line = f",line={issue['line']}" if "line" in issue else ""
+                print(f"::error file={path}{line}::{escape_command(message)}")
+            else:
+                print(f"{location}  {message}")
+        if args.baseline is None:
+            print(f"快照共 {len(files)} 个文件，发现 {len(issues)} 个问题。")
+        else:
+            print(f"快照共 {len(files)} 个文件，新增 {len(issues)} 个问题，忽略 {ignored} 个已有问题。")
     sys.exit(1 if issues else 0)

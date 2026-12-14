@@ -100,5 +100,6 @@
   "README.md",
   "Projects/Project-007-可迁移Workspace工作流/docs/Git迁移检查.md",
   "Projects/Project-007-可迁移Workspace工作流/src/git_check.py",
-  "Projects/Project-007-可迁移Workspace工作流/src/test_git_check.py"
+  "Projects/Project-007-可迁移Workspace工作流/src/test_git_check.py",
+  "Projects/Project-007-可迁移Workspace工作流/docs/LICENSE.git-check.txt"
 ]
