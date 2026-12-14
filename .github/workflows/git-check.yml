@@ -45,13 +45,9 @@ jobs:
         run: python Projects/Project-007-可迁移Workspace工作流/src/workspace.py check
       - name: 运行工作台回归测试
         run: python Projects/Project-007-可迁移Workspace工作流/src/test_workspace.py
-      # PR 的 HEAD 为合并预览。目标分支的提交是其父提交，只需两层历史。
-      - name: 标出本次 PR 新增的问题
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        shell: bash
-        run: python Projects/Project-007-可迁移Workspace工作流/src/git_check.py all --baseline "$BASE_SHA" --github
-      - name: 检查完整提交
-        if: github.event_name != 'pull_request'
-        run: python Projects/Project-007-可迁移Workspace工作流/src/git_check.py all --github
+      # 固定同一维护者发布的 v0.1.0。PR 对比合并预览与基准，其他事件留空以检查完整快照。
+      - name: 用 Git Snapshot Check 检查路径和链接
+        uses: Le1son/git-snapshot-check@98fe8157d617c60b5c30f16c7cff47c624460516 # v0.1.0
+        with:
+          check: all
+          baseline: ${{ github.event.pull_request.base.sha }}

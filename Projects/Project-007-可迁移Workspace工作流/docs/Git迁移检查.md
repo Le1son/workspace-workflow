@@ -30,6 +30,8 @@ README.md:8  目标未收录  'assets/demo.png'
 快照共 2 个文件，发现 1 个问题。
 ```
 
+使用 `git add -N` 登记的文件尚未进入普通提交。离线脚本的 `--staged` 检查会排除这些条目，保留真正暂存的空文件。
+
 先用 `git status --short` 和 `git check-ignore -v assets/demo.png` 确认原因。若图片适合公开，单独暂存图片，再运行相同检查。若图片需要保密，改用脱敏示例或删除引用。
 
 | 问题代码 | 如何处理 |
@@ -62,6 +64,12 @@ README.md:8  目标未收录  'assets/demo.png'
 - 按问题类型、源路径、目标和相关路径匹配，忽略行号变化。同一引用按出现次数抵扣，多出的引用会保留。若文档改名，其中的问题会视为新增。
 - JSON 模式额外返回 `baseline` 和 `ignored`。只有旧问题时退出码为 0。基准版本不存在或不可读时退出码为 2，请先确认本地有该提交。
 - `--github` 会把问题输出为 GitHub Actions 文件标注，有行号时定位到源文档。不能与 `--json` 同用。浅克隆时请确保包含目标分支的基准提交。
+
+## 本仓库怎样运行自动检查
+
+本工作台和 [Git Snapshot Check](https://github.com/Le1son/git-snapshot-check) 由同一维护者管理。仓库的 `.github/workflows/git-check.yml` 在 Linux、Windows 和 macOS 上使用固定到提交号的 [v0.1.0](https://github.com/Le1son/git-snapshot-check/releases/tag/v0.1.0) 检查路径和链接。
+
+拉取请求对比合并预览与目标分支，报告新增问题。推送到 main 或手动触发时检查完整提交。工作流只申请读取仓库内容的权限。离线使用时仍可直接运行工作台附带的脚本，无需安装 Action。
 
 ## 可选的提交前检查
 
