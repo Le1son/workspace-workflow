@@ -1,0 +1,53 @@
+name: Git 迁移检查
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 只读取代码，不向 PR 回写评论，也不把访问凭据保存在本地 Git 配置中。
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.11'
+          - os: windows-latest
+            python: '3.12'
+          - os: macos-latest
+            python: '3.13'
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: 读取合并快照及其父提交
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: 设置 Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: 运行 Git 快照测试
+        run: python Projects/Project-007-可迁移Workspace工作流/src/test_git_check.py -v
+      - name: 校验发行清单
+        run: python Projects/Project-007-可迁移Workspace工作流/src/workspace.py check
+      - name: 运行工作台回归测试
+        run: python Projects/Project-007-可迁移Workspace工作流/src/test_workspace.py
+      # 固定同一维护者发布的 v0.1.0。PR 对比合并预览与基准，其他事件留空以检查完整快照。
+      - name: 用 Git Snapshot Check 检查路径和链接
+        uses: Le1son/git-snapshot-check@98fe8157d617c60b5c30f16c7cff47c624460516 # v0.1.0
+        with:
+          check: all
+          baseline: ${{ github.event.pull_request.base.sha }}

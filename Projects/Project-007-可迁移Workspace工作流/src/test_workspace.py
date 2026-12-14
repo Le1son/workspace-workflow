@@ -92,6 +92,8 @@ class WorkspaceTests(unittest.TestCase):
     def test_inspect_states_without_git_changes(self):
         if not shutil.which("git"):
             self.skipTest("Git未安装，仅跳过Git场景")
+        # 在克隆目录内运行时，阻止 Git 越过测试目录找到外层真实仓库。
+        self.git_env["GIT_CEILING_DIRECTORIES"] = str(self.fixture)
         nongit = self.fixture / "nongit"
         empty_git = self.fixture / "empty-git"
         valid = self.fixture / "valid-git"

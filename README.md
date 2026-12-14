@@ -4,6 +4,16 @@
 
 这就是新机上的 Workspace 根目录，可以克隆到任意可写位置，不依赖旧用户名、桌面目录、Google/Codex账号或旧聊天。
 
+## 提交前检查 Git 仓库
+
+只改了一张图片的名字，也可能让几个月前写的 README 失效。[Git 迁移检查工具](Projects/Project-007-可迁移Workspace工作流/docs/Git迁移检查.md) 会在两个完整的 Git 快照中查找文件名冲突和失效链接。用 `--baseline HEAD` 可只看这次暂存引入的问题。
+
+```shell
+python Projects/Project-007-可迁移Workspace工作流/src/git_check.py all --staged --baseline HEAD
+```
+
+已有提交的仓库可直接使用上面的命令。首次提交去掉 `--baseline HEAD`。可单独复制 [git_check.py](Projects/Project-007-可迁移Workspace工作流/src/git_check.py) 和 [MIT 许可](Projects/Project-007-可迁移Workspace工作流/docs/LICENSE.git-check.txt) 使用，依赖 Python 3.11+ 与 Git。许可只覆盖该脚本、配套测试和使用说明。
+
 ## 新机开始
 
 1. 登录你有仓库权限的 GitHub 账号，安装 Git、Python 3.11+、终端与编辑器。
